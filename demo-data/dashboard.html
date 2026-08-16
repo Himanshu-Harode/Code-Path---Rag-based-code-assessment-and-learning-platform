@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CodeAssess - Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+    <style>
+        body { font-family: 'Inter', sans-serif; background: #0f0f11; }
+        .heatmap-grid { display: grid; grid-template-columns: repeat(52, 1fr); gap: 3px; }
+        .heatmap-grid .day { aspect-ratio: 1; border-radius: 2px; background: #1e1e2d; }
+        .heatmap-grid .day.level-1 { background: #0e4429; }
+        .heatmap-grid .day.level-2 { background: #006d32; }
+        .heatmap-grid .day.level-3 { background: #26a641; }
+        .heatmap-grid .day.level-4 { background: #39d353; }
+    </style>
+</head>
+<body>
+<div class="flex h-screen overflow-hidden">
+    <!-- SIDEBAR (Same as before) -->
+    <aside class="w-64 bg-[#16161e] border-r border-[#2a2a35] flex flex-col px-3 py-5 flex-shrink-0">
+        <div class="flex items-center gap-3 mb-8 w-full pl-2">
+            <div class="w-8 h-8 bg-indigo-500 rounded-lg flex items-center justify-center"><i class="fa-solid fa-code text-white text-sm"></i></div>
+            <span class="text-white font-bold">CodeAssess</span>
+        </div>
+        <nav class="flex-1 w-full space-y-1">
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-white bg-indigo-600/20 border border-indigo-500/30 text-sm"><i class="fa-solid fa-gauge-high w-5 text-indigo-400"></i>Dashboard</a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#2a2a35] text-sm"><i class="fa-solid fa-book-open w-5"></i>My Courses</a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#2a2a35] text-sm"><i class="fa-solid fa-laptop-code w-5"></i>Playground</a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#2a2a35] text-sm"><i class="fa-solid fa-chart-pie w-5"></i>Analytics</a>
+            <a href="#" class="flex items-center gap-3 px-3 py-2.5 rounded-lg text-gray-400 hover:text-white hover:bg-[#2a2a35] text-sm"><i class="fa-solid fa-gear w-5"></i>Settings</a>
+        </nav>
+        <div class="w-full border-t border-[#2a2a35] pt-4 flex items-center gap-3 px-2">
+            <div class="w-9 h-9 rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 flex items-center justify-center text-white text-sm font-semibold">AK</div>
+            <div class="flex-1"><p class="text-white text-sm font-medium">Ananya Kumar</p><p class="text-gray-500 text-xs">MCA 2nd Year</p></div>
+        </div>
+    </aside>
+
+    <!-- MAIN DASHBOARD -->
+    <div class="flex-1 flex flex-col bg-[#0f0f11]">
+        <!-- Header -->
+        <header class="h-16 border-b border-[#2a2a35] flex items-center justify-between px-6 bg-[#13131a]">
+            <h1 class="text-white font-semibold text-lg">Good Morning, Ananya! 👋</h1>
+            <div class="flex items-center gap-4">
+                <span class="flex items-center gap-2 bg-[#1e1e2d] px-3 py-1 rounded-lg border border-[#2a2a35] text-yellow-400 text-sm"><i class="fa-regular fa-fire"></i> 7 Day Streak</span>
+                <i class="fa-regular fa-bell text-gray-400 text-xl"></i>
+            </div>
+        </header>
+
+        <!-- Stats Grid -->
+        <div class="grid grid-cols-1 md:grid-cols-4 gap-4 p-6">
+            <div class="bg-[#16161e] border border-[#2a2a35] rounded-xl p-4"><p class="text-gray-400 text-sm">Problems Solved</p><p class="text-white text-2xl font-bold">48</p></div>
+            <div class="bg-[#16161e] border border-[#2a2a35] rounded-xl p-4"><p class="text-gray-400 text-sm">Current Rank</p><p class="text-white text-2xl font-bold">#1,204</p></div>
+            <div class="bg-[#16161e] border border-[#2a2a35] rounded-xl p-4"><p class="text-gray-400 text-sm">Accuracy</p><p class="text-white text-2xl font-bold">76<span class="text-gray-500 text-base">%</span></p></div>
+            <div class="bg-[#16161e] border border-[#2a2a35] rounded-xl p-4"><p class="text-gray-400 text-sm">Topics Mastered</p><p class="text-white text-2xl font-bold">12 / 25</p></div>
+        </div>
+
+        <!-- Heatmap + Skills Matrix -->
+        <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 px-6 pb-6">
+            <!-- Heatmap -->
+            <div class="lg:col-span-2 bg-[#16161e] border border-[#2a2a35] rounded-xl p-5">
+                <div class="flex justify-between items-center mb-4"><span class="text-white font-medium">Consistency Heatmap</span><span class="text-gray-500 text-xs">Last 365 days</span></div>
+                <div class="flex items-end gap-1 overflow-x-auto">
+                    <div class="text-[10px] text-gray-600 w-6">Mon</div>
+                    <div class="heatmap-grid flex-1">
+                        <!-- Simulating 52 weeks of data (just visual blocks) -->
+                        <div class="day level-1"></div><div class="day level-2"></div><div class="day level-0"></div><div class="day level-3"></div><div class="day level-1"></div><div class="day level-2"></div><div class="day level-4"></div>
+                        <div class="day level-4"></div><div class="day level-3"></div><div class="day level-2"></div><div class="day level-1"></div><div class="day level-0"></div><div class="day level-1"></div><div class="day level-2"></div>
+                        <div class="day level-3"></div><div class="day level-4"></div><div class="day level-4"></div><div class="day level-3"></div><div class="day level-2"></div><div class="day level-1"></div><div class="day level-2"></div>
+                        <div class="day level-3"></div><div class="day level-0"></div><div class="day level-1"></div><div class="day level-2"></div><div class="day level-3"></div><div class="day level-4"></div><div class="day level-4"></div>
+                        <div class="day level-1"></div><div class="day level-0"></div><div class="day level-1"></div><div class="day level-2"></div><div class="day level-3"></div><div class="day level-4"></div><div class="day level-3"></div>
+                        <div class="day level-2"></div><div class="day level-1"></div><div class="day level-0"></div><div class="day level-0"></div><div class="day level-1"></div><div class="day level-2"></div><div class="day level-3"></div>
+                    </div>
+                </div>
+                <div class="flex justify-end gap-1 mt-2"><span class="text-gray-600 text-[10px]">Less</span><div class="w-3 h-3 bg-[#1e1e2d] rounded-sm"></div><div class="w-3 h-3 bg-[#0e4429] rounded-sm"></div><div class="w-3 h-3 bg-[#006d32] rounded-sm"></div><div class="w-3 h-3 bg-[#26a641] rounded-sm"></div><div class="w-3 h-3 bg-[#39d353] rounded-sm"></div><span class="text-gray-600 text-[10px]">More</span></div>
+            </div>
+            <!-- Skills Matrix (Weak/Strong) -->
+            <div class="bg-[#16161e] border border-[#2a2a35] rounded-xl p-5">
+                <span class="text-white font-medium block mb-4">Skills Matrix</span>
+                <div class="space-y-3">
+                    <div><div class="flex justify-between text-xs text-gray-400"><span>Arrays</span><span class="text-green-400">Strong</span></div><div class="w-full bg-[#1e1e2d] h-1.5 rounded-full mt-1"><div class="bg-green-500 h-1.5 rounded-full w-[85%]"></div></div></div>
+                    <div><div class="flex justify-between text-xs text-gray-400"><span>Linked Lists</span><span class="text-yellow-400">Moderate</span></div><div class="w-full bg-[#1e1e2d] h-1.5 rounded-full mt-1"><div class="bg-yellow-500 h-1.5 rounded-full w-[55%]"></div></div></div>
+                    <div><div class="flex justify-between text-xs text-gray-400"><span>Dynamic Programming</span><span class="text-red-400">Weak</span></div><div class="w-full bg-[#1e1e2d] h-1.5 rounded-full mt-1"><div class="bg-red-500 h-1.5 rounded-full w-[20%]"></div></div></div>
+                    <div><div class="flex justify-between text-xs text-gray-400"><span>Stacks & Queues</span><span class="text-green-400">Strong</span></div><div class="w-full bg-[#1e1e2d] h-1.5 rounded-full mt-1"><div class="bg-green-500 h-1.5 rounded-full w-[90%]"></div></div></div>
+                    <div><div class="flex justify-between text-xs text-gray-400"><span>Graphs</span><span class="text-red-400">Weak</span></div><div class="w-full bg-[#1e1e2d] h-1.5 rounded-full mt-1"><div class="bg-red-500 h-1.5 rounded-full w-[10%]"></div></div></div>
+                </div>
+                <button class="w-full mt-4 border border-[#2a2a35] text-gray-300 text-sm py-2 rounded-lg hover:bg-[#2a2a35] transition">Generate Revision Set <i class="fa-regular fa-arrow-right ml-1"></i></button>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>

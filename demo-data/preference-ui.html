@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Preferences UI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+</head>
+<body class="bg-[#0f0f11] flex items-center justify-center min-h-screen font-['Inter']">
+    <div class="bg-[#16161e] border border-[#2a2a35] rounded-2xl p-8 w-full max-w-2xl shadow-2xl">
+        <!-- Header -->
+        <div class="flex items-center gap-3 border-b border-[#2a2a35] pb-5 mb-6">
+            <div class="w-10 h-10 bg-indigo-500/20 rounded-xl flex items-center justify-center text-indigo-400"><i class="fa-solid fa-sliders text-xl"></i></div>
+            <div><h2 class="text-white text-xl font-bold">AI Communication Preferences</h2><p class="text-gray-500 text-sm">How should the AI tutor interact with you?</p></div>
+        </div>
+
+        <!-- 1. TONE SELECTOR -->
+        <div class="mb-6">
+            <label class="text-gray-300 text-sm font-medium block mb-2"><i class="fa-regular fa-face-smile mr-2"></i>Select AI Tone</label>
+            <div class="grid grid-cols-3 gap-3">
+                <button class="flex flex-col items-center gap-1 p-3 rounded-xl border border-indigo-500 bg-indigo-500/10 text-indigo-300 transition">
+                    <i class="fa-regular fa-building text-xl"></i>
+                    <span class="text-sm font-medium">Professional</span>
+                    <span class="text-[10px] text-gray-500">Formal & detailed</span>
+                </button>
+                <button class="flex flex-col items-center gap-1 p-3 rounded-xl border border-[#2a2a35] hover:border-indigo-500/50 text-gray-400 hover:text-white transition">
+                    <i class="fa-regular fa-language text-xl"></i>
+                    <span class="text-sm font-medium">Hinglish</span>
+                    <span class="text-[10px] text-gray-500">Hindi + English mix</span>
+                </button>
+                <button class="flex flex-col items-center gap-1 p-3 rounded-xl border border-[#2a2a35] hover:border-indigo-500/50 text-gray-400 hover:text-white transition">
+                    <i class="fa-regular fa-circle-check text-xl"></i>
+                    <span class="text-sm font-medium">Simple English</span>
+                    <span class="text-[10px] text-gray-500">Easy to understand</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- 2. LANGUAGE SELECTOR (Dropdown) -->
+        <div class="mb-8">
+            <label class="text-gray-300 text-sm font-medium block mb-2"><i class="fa-regular fa-globe mr-2"></i>Primary Language</label>
+            <div class="relative">
+                <select class="w-full bg-[#0d0d14] border border-[#2a2a35] text-gray-300 rounded-xl px-4 py-3 appearance-none focus:outline-none focus:ring-1 focus:ring-indigo-500 cursor-pointer">
+                    <option>English (Default)</option>
+                    <option selected>Hindi (हिंदी)</option>
+                    <option>Kannada</option>
+                    <option>Tamil</option>
+                </select>
+                <i class="fa-regular fa-chevron-down absolute right-4 top-4 text-gray-500"></i>
+            </div>
+            <p class="text-gray-600 text-xs mt-2">* AI will generate code comments and explanations in this language.</p>
+        </div>
+
+        <!-- 3. SAVE BUTTON + MOCK STATE -->
+        <div class="flex items-center justify-between border-t border-[#2a2a35] pt-5">
+            <span class="text-emerald-400 text-sm flex items-center gap-2"><i class="fa-regular fa-circle-check"></i> Preferences saved locally</span>
+            <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-6 py-2.5 rounded-xl font-medium transition flex items-center gap-2">
+                <i class="fa-regular fa-floppy-disk"></i> Save to Profile
+            </button>
+        </div>
+    </div>
+</body>
+</html>

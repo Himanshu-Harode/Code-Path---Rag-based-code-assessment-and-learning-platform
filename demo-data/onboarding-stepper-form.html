@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Onboarding - CodeAssess</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
+</head>
+<body class="font-['Inter'] bg-[#0f0f11] flex items-center justify-center min-h-screen p-4">
+    <div class="bg-[#16161e] border border-[#2a2a35] rounded-2xl shadow-2xl w-full max-w-2xl p-8">
+        <!-- Stepper Progress -->
+        <div class="flex items-center gap-2 mb-8">
+            <div class="flex items-center gap-2 flex-1"><div class="w-8 h-8 rounded-full bg-indigo-600 text-white flex items-center justify-center text-sm font-bold">1</div><div class="h-1 flex-1 bg-indigo-600 rounded-full"></div></div>
+            <div class="flex items-center gap-2 flex-1"><div class="w-8 h-8 rounded-full bg-[#2a2a35] text-gray-400 flex items-center justify-center text-sm font-bold">2</div><div class="h-1 flex-1 bg-[#2a2a35] rounded-full"></div></div>
+            <div class="flex items-center gap-2 flex-1"><div class="w-8 h-8 rounded-full bg-[#2a2a35] text-gray-400 flex items-center justify-center text-sm font-bold">3</div><div class="h-1 flex-1 bg-[#2a2a35] rounded-full"></div></div>
+            <div class="flex items-center gap-2 flex-1"><div class="w-8 h-8 rounded-full bg-[#2a2a35] text-gray-400 flex items-center justify-center text-sm font-bold">4</div></div>
+        </div>
+
+        <!-- Step Content (Showing Step 1 as active) -->
+        <div class="space-y-6">
+            <!-- Step 1: Personal Info -->
+            <div id="step1">
+                <h2 class="text-white text-xl font-bold">👤 Personal Details</h2>
+                <p class="text-gray-400 text-sm">Tell us a bit about yourself.</p>
+                <div class="grid grid-cols-2 gap-4 mt-4">
+                    <input type="text" placeholder="Full Name" class="bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                    <input type="email" placeholder="Email" class="bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 outline-none" />
+                </div>
+                <input type="text" placeholder="College / University" class="w-full mt-4 bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:ring-2 focus:ring-indigo-500 outline-none" />
+            </div>
+            <!-- Hidden Step 2,3,4 for brevity - they will appear dynamically in React, but UI is mocked -->
+            <div class="flex justify-between mt-8 border-t border-[#2a2a35] pt-6">
+                <button class="text-gray-500 hover:text-white px-6 py-2 rounded-lg border border-[#2a2a35] transition">Back</button>
+                <button class="bg-indigo-600 hover:bg-indigo-700 text-white px-8 py-2 rounded-lg font-medium transition">Next Step →</button>
+            </div>
+            <p class="text-gray-600 text-xs text-center">Step 1 of 4</p>
+        </div>
+    </div>
+</body>
+</html>
