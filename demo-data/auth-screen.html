@@ -1,91 +1,196 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-<head>
+  <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>CodeAssess - Auth</title>
     <script src="https://cdn.tailwindcss.com"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap" rel="stylesheet" />
-</head>
-<body class="font-['Inter'] bg-[#0f0f11] flex items-center justify-center min-h-screen p-4">
-    <div class="bg-[#16161e] border border-[#2a2a35] rounded-2xl shadow-2xl flex w-full max-w-5xl overflow-hidden">
-        <!-- Left Branding Panel (Clerk style) -->
-        <div class="hidden lg:flex lg:w-1/2 bg-gradient-to-br from-indigo-600 to-purple-700 p-12 flex-col justify-between relative overflow-hidden">
-            <div class="absolute -top-20 -right-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"></div>
-            <div>
-                <div class="flex items-center gap-3 relative z-10">
-                    <div class="w-10 h-10 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center text-white text-xl"><i class="fa-solid fa-code"></i></div>
-                    <span class="text-white text-2xl font-bold">CodeAssess</span>
-                </div>
-                <div class="relative z-10 mt-12">
-                    <h1 class="text-white text-4xl font-bold leading-tight">Master Data Structures & Algorithms</h1>
-                    <p class="text-indigo-200 mt-4">AI-powered learning with RAG. Upload your books, solve tests, and track your consistency.</p>
-                </div>
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:opsz@14..32&display=swap"
+      rel="stylesheet"
+    />
+  </head>
+  <body
+    class="font-['Inter'] bg-[#0f0f11] flex items-center justify-center min-h-screen p-4"
+  >
+    <div
+      class="bg-[#16161e] border border-[#2a2a35] rounded-2xl shadow-2xl flex w-full max-w-5xl overflow-hidden"
+    >
+      <!-- Left Branding Panel (Clerk style) -->
+      <div
+        class="hidden lg:flex lg:w-1/2 bg-linear-to-br from-indigo-600 to-purple-700 p-12 flex-col justify-between relative overflow-hidden"
+      >
+        <div
+          class="absolute -top-20 -right-20 w-64 h-64 bg-white/10 rounded-full blur-3xl"
+        ></div>
+        <div>
+          <div class="flex items-center gap-3 relative z-10">
+            <div
+              class="w-10 h-10 bg-white/20 backdrop-blur rounded-xl flex items-center justify-center text-white text-xl"
+            >
+              <i class="fa-solid fa-code"></i>
             </div>
-            <div class="relative z-10 text-indigo-200/60 text-sm border-t border-white/10 pt-4">MCA Mini Project 2026 • Built with ❤️</div>
+            <span class="text-white text-2xl font-bold">CodeAssess</span>
+          </div>
+          <div class="relative z-10 mt-12">
+            <h1 class="text-white text-4xl font-bold leading-tight">
+              Master Data Structures & Algorithms
+            </h1>
+            <p class="text-indigo-200 mt-4">
+              AI-powered learning with RAG. Upload your books, solve tests, and
+              track your consistency.
+            </p>
+          </div>
+        </div>
+        <div
+          class="relative z-10 text-indigo-200/60 text-sm border-t border-white/10 pt-4"
+        >
+          MCA Mini Project 2026 • Built with ❤️
+        </div>
+      </div>
+
+      <!-- Right Form Panel (Auth Toggle) -->
+      <div class="w-full lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
+        <!-- Tabs -->
+        <div
+          class="flex bg-[#0d0d14] p-1 rounded-xl border border-[#2a2a35] mb-6"
+        >
+          <button
+            id="loginTab"
+            class="flex-1 py-2 text-sm font-medium rounded-lg bg-indigo-600 text-white transition"
+          >
+            Sign In
+          </button>
+          <button
+            id="signupTab"
+            class="flex-1 py-2 text-sm font-medium rounded-lg text-gray-400 hover:text-white transition"
+          >
+            Sign Up
+          </button>
         </div>
 
-        <!-- Right Form Panel (Auth Toggle) -->
-        <div class="w-full lg:w-1/2 p-8 lg:p-12 flex flex-col justify-center">
-            <!-- Tabs -->
-            <div class="flex bg-[#0d0d14] p-1 rounded-xl border border-[#2a2a35] mb-6">
-                <button id="loginTab" class="flex-1 py-2 text-sm font-medium rounded-lg bg-indigo-600 text-white transition">Sign In</button>
-                <button id="signupTab" class="flex-1 py-2 text-sm font-medium rounded-lg text-gray-400 hover:text-white transition">Sign Up</button>
+        <!-- Login Form -->
+        <div id="loginForm" class="space-y-4">
+          <h2 class="text-white text-2xl font-bold">Welcome Back</h2>
+          <p class="text-gray-400 text-sm">
+            Sign in to continue your learning journey.
+          </p>
+          <div class="space-y-3 mt-4">
+            <input
+              type="email"
+              placeholder="Email address"
+              class="w-full bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <input
+              type="password"
+              placeholder="Password"
+              class="w-full bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <div class="flex items-center justify-between text-sm">
+              <label class="flex items-center gap-2 text-gray-400"
+                ><input
+                  type="checkbox"
+                  class="bg-[#0d0d14] border-[#2a2a35] rounded"
+                />
+                Remember me</label
+              ><a href="#" class="text-indigo-400 hover:underline"
+                >Forgot password?</a
+              >
             </div>
+            <button
+              class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition"
+            >
+              Sign In
+            </button>
+          </div>
+        </div>
 
-            <!-- Login Form -->
-            <div id="loginForm" class="space-y-4">
-                <h2 class="text-white text-2xl font-bold">Welcome Back</h2>
-                <p class="text-gray-400 text-sm">Sign in to continue your learning journey.</p>
-                <div class="space-y-3 mt-4">
-                    <input type="email" placeholder="Email address" class="w-full bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                    <input type="password" placeholder="Password" class="w-full bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                    <div class="flex items-center justify-between text-sm"><label class="flex items-center gap-2 text-gray-400"><input type="checkbox" class="bg-[#0d0d14] border-[#2a2a35] rounded" /> Remember me</label><a href="#" class="text-indigo-400 hover:underline">Forgot password?</a></div>
-                    <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition">Sign In</button>
-                </div>
-            </div>
-
-            <!-- Signup Form -->
-            <div id="signupForm" class="space-y-4 hidden">
-                <h2 class="text-white text-2xl font-bold">Create Account</h2>
-                <p class="text-gray-400 text-sm">Start your free trial. No credit card required.</p>
-                <div class="space-y-3 mt-4">
-                    <div class="grid grid-cols-2 gap-3">
-                        <input type="text" placeholder="First name" class="bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                        <input type="text" placeholder="Last name" class="bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                    </div>
-                    <input type="email" placeholder="Email address" class="w-full bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                    <input type="password" placeholder="Password (Min 8 chars)" class="w-full bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500" />
-                    <button class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition">Create Account</button>
-                </div>
-            </div>
-
-            <!-- Divider -->
-            <div class="flex items-center gap-4 my-4"><hr class="flex-1 border-[#2a2a35]" /><span class="text-gray-500 text-xs">OR</span><hr class="flex-1 border-[#2a2a35]" /></div>
-
-            <!-- Social OAuth (Mocking Clerk) -->
+        <!-- Signup Form -->
+        <div id="signupForm" class="space-y-4 hidden">
+          <h2 class="text-white text-2xl font-bold">Create Account</h2>
+          <p class="text-gray-400 text-sm">
+            Start your free trial. No credit card required.
+          </p>
+          <div class="space-y-3 mt-4">
             <div class="grid grid-cols-2 gap-3">
-                <button class="flex items-center justify-center gap-2 bg-[#0d0d14] border border-[#2a2a35] text-gray-300 py-2.5 rounded-xl hover:bg-[#2a2a35] transition"><i class="fa-brands fa-google text-red-400"></i> Google</button>
-                <button class="flex items-center justify-center gap-2 bg-[#0d0d14] border border-[#2a2a35] text-gray-300 py-2.5 rounded-xl hover:bg-[#2a2a35] transition"><i class="fa-brands fa-github text-gray-400"></i> GitHub</button>
+              <input
+                type="text"
+                placeholder="First name"
+                class="bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
+              <input
+                type="text"
+                placeholder="Last name"
+                class="bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+              />
             </div>
+            <input
+              type="email"
+              placeholder="Email address"
+              class="w-full bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <input
+              type="password"
+              placeholder="Password (Min 8 chars)"
+              class="w-full bg-[#0d0d14] border border-[#2a2a35] rounded-xl px-4 py-3 text-white placeholder-gray-500 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+            />
+            <button
+              class="w-full bg-indigo-600 hover:bg-indigo-700 text-white font-semibold py-3 rounded-xl transition"
+            >
+              Create Account
+            </button>
+          </div>
         </div>
+
+        <!-- Divider -->
+        <div class="flex items-center gap-4 my-4">
+          <hr class="flex-1 border-[#2a2a35]" />
+          <span class="text-gray-500 text-xs">OR</span>
+          <hr class="flex-1 border-[#2a2a35]" />
+        </div>
+
+        <!-- Social OAuth (Mocking Clerk) -->
+        <div class="grid grid-cols-2 gap-3">
+          <button
+            class="flex items-center justify-center gap-2 bg-[#0d0d14] border border-[#2a2a35] text-gray-300 py-2.5 rounded-xl hover:bg-[#2a2a35] transition"
+          >
+            <i class="fa-brands fa-google text-red-400"></i> Google
+          </button>
+          <button
+            class="flex items-center justify-center gap-2 bg-[#0d0d14] border border-[#2a2a35] text-gray-300 py-2.5 rounded-xl hover:bg-[#2a2a35] transition"
+          >
+            <i class="fa-brands fa-github text-gray-400"></i> GitHub
+          </button>
+        </div>
+      </div>
     </div>
     <script>
-        document.getElementById('loginTab').addEventListener('click', function() {
-            document.getElementById('loginForm').classList.remove('hidden');
-            document.getElementById('signupForm').classList.add('hidden');
-            this.classList.add('bg-indigo-600', 'text-white');
-            document.getElementById('signupTab').classList.remove('bg-indigo-600', 'text-white');
-            document.getElementById('signupTab').classList.add('text-gray-400');
-        });
-        document.getElementById('signupTab').addEventListener('click', function() {
-            document.getElementById('signupForm').classList.remove('hidden');
-            document.getElementById('loginForm').classList.add('hidden');
-            this.classList.add('bg-indigo-600', 'text-white');
-            document.getElementById('loginTab').classList.remove('bg-indigo-600', 'text-white');
-            document.getElementById('loginTab').classList.add('text-gray-400');
-        });
+      document
+        .getElementById('loginTab')
+        .addEventListener('click', function () {
+          document.getElementById('loginForm').classList.remove('hidden')
+          document.getElementById('signupForm').classList.add('hidden')
+          this.classList.add('bg-indigo-600', 'text-white')
+          document
+            .getElementById('signupTab')
+            .classList.remove('bg-indigo-600', 'text-white')
+          document.getElementById('signupTab').classList.add('text-gray-400')
+        })
+      document
+        .getElementById('signupTab')
+        .addEventListener('click', function () {
+          document.getElementById('signupForm').classList.remove('hidden')
+          document.getElementById('loginForm').classList.add('hidden')
+          this.classList.add('bg-indigo-600', 'text-white')
+          document
+            .getElementById('loginTab')
+            .classList.remove('bg-indigo-600', 'text-white')
+          document.getElementById('loginTab').classList.add('text-gray-400')
+        })
     </script>
-</body>
+  </body>
 </html>

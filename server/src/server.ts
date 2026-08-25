@@ -1,12 +1,18 @@
 import express, { type Request, type Response } from 'express'
 import dotenv from 'dotenv'
 import cors from 'cors'
-import mongoose from 'mongoose'
 import morgan from 'morgan'
 import helmet from 'helmet'
+import { connectDB } from './config/db.js'
+import userRoutes from './routes/user.routes.js'
+import { clerkMiddleware } from '@clerk/express'
+
 dotenv.config()
 
 const app = express()
+
+// connect to MongoDB
+connectDB()
 
 // Middleware
 app.use(helmet())
@@ -18,12 +24,7 @@ app.use(
   })
 )
 app.use(express.json())
-
-mongoose
-  .connect(process.env.MONGODB_URI as string)
-  .then((d) => console.log(`MongoDB connected `))
-  .catch((err: string) => console.log(`Mongo connection error ${err}`))
-
+app.use(clerkMiddleware())
 // Routes
 app.get('/', (req: Request, res: Response) => {
   res.json({
@@ -32,16 +33,8 @@ app.get('/', (req: Request, res: Response) => {
   })
 })
 
-app.post('/api/echo', (req: Request, res: Response) => {
-  const receivedData = req.body
-
-  res.json({
-    success: true,
-    message: 'Data received successfully!',
-    youSent: receivedData,
-    receivedAt: new Date().toISOString(),
-  })
-})
+// API routes
+app.use("/api/users",userRoutes)
 
 const PORT = process.env.PORT || 5000
 

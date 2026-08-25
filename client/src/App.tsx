@@ -1,68 +1,102 @@
-import { useEffect, useState } from 'react'
-import { testBackend } from './lib/api/test.api'
+import { useAuth } from '@clerk/react'
+import { useUserStore } from './store/user.store'
+import { useEffect } from 'react'
+import { setTokenGetter } from './lib/api/axios'
+import { useSyncUser } from './lib/hooks/useSyncUser'
+import { Navigate, Route, Routes } from 'react-router'
+import SignInPage from './pages/SignInPage'
+import SignUpPage from './pages/SignUpPage'
+import OnBoardingPage from './pages/OnBoardingPage'
+import DashboardPage from './pages/DashboardPage'
+import AdminPage from './pages/AdminPage'
 
 const App = () => {
-  const [status, setStatus] = useState<'loading' | 'success' | 'error'>(
-    'loading'
-  )
-  const [message, setMessage] = useState<string>('')
+  const { getToken, isSignedIn, isLoaded } = useAuth()
+  const { mongoUser, isLoading } = useUserStore()
 
+  // Register token getter once
   useEffect(() => {
-    const backendCheck = async () => {
-      try {
-        const data = await testBackend()
-        setMessage(data.message)
-        setStatus('success')
-      } catch (error) {
-        setStatus('error')
-        if (error instanceof Error) {
-          setMessage(error.message)
-        }
-      }
-    }
-    backendCheck()
-  }, [])
+    setTokenGetter(() => getToken())
+  }, [getToken])
+
+  // Sync user after login
+  useSyncUser()
+
+  // Wait for clerk + sync
+  if (!isLoaded || (isSignedIn && isLoading)) {
+    return (
+      <div className="min-h-screen bg-slate-900 flex items-center justify-center text-white/95">
+        <div className="text-center">
+          <div className="animate-spin h-10 w-10 border-4 border-indigo-500 border-t-transparent rounded-full mx-auto mb-4"></div>
+          <p className="animate-pulse">Loading...</p>
+        </div>
+      </div>
+    )
+  }
 
   return (
-    <div className="flex items-center flex-col ">
-      <h1 className="text-3xl font-bold text-gray-800 mb-4">
-        🎓 Coding Assessment Platform
-      </h1>
-      <div className="space-y-3">
-        <p className="flex items-center gap-2">
-          <span>✅</span>
-          <span>Frontend running (Vite + React)</span>
-        </p>
-        {status === 'loading' && (
-          <p className="flex items-center gap-2 text-yellow-600">
-            <span>⏳</span>
-            <span>Connecting to backend...</span>
-          </p>
-        )}
-        {status === 'success' && (
-          <div className="bg-green-50 border border-green-200 rounded p-4">
-            <p className="text-green-700 font-semibold flex items-center gap-2">
-              <span>✅</span>
-              <span>Backend connected!</span>
-            </p>
-            <p className="text-sm text-gray-600 mt-2">Message: {message}</p>
-          </div>
-        )}
+    <Routes>
+      {/* Public */}
+      <Route path="/sign-in/*" element={<SignInPage />} />
+      <Route path="/sign-up/*" element={<SignUpPage />} />
 
-        {status === 'error' && (
-          <div className="bg-red-50 border border-red-200 rounded p-4">
-            <p className="text-red-700 font-semibold flex items-center gap-2">
-              <span>❌</span>
-              <span>Backend connection failed</span>
-            </p>
-            <p className="text-sm text-gray-600 mt-2">Error: {message}</p>
-            <p className="text-xs text-gray-500 mt-2">
-              Make sure backend is running on port 5000
-            </p>
-          </div>
-        )}
-      </div>
-    </div>
+      {/* Route redirect */}
+      <Route
+        path="/"
+        element={
+          isSignedIn ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <Navigate to="/sign-in" replace />
+          )
+        }
+      />
+
+      {/* Protected : signed in + not onboarded --> onboarding */}
+      <Route
+        path="/onboarding"
+        element={
+          !isSignedIn ? (
+            <Navigate to="/sign-in" replace />
+          ) : mongoUser?.onboarded ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <OnBoardingPage />
+          )
+        }
+      />
+
+      {/* Protected : signed in + onboarded --> dashboard */}
+      <Route
+        path="/dashboard"
+        element={
+          !isSignedIn ? (
+            <Navigate to="/sign-in" replace />
+          ) : !mongoUser?.onboarded ? (
+            <Navigate to="/onboarding" replace />
+          ) : (
+            <DashboardPage />
+          )
+        }
+      />
+
+      {/* Admin Only */}
+      <Route
+        path="/admin"
+        element={
+          !isSignedIn ? (
+            <Navigate to="/sign-in" replace />
+          ) : mongoUser?.role !== 'admin' ? (
+            <Navigate to="/dashboard" replace />
+          ) : (
+            <AdminPage />
+          )
+        }
+      />
+
+      {/* 404 */}
+      <Route path="*" element={<Navigate to="/" replace />} />
+    </Routes>
   )
 }
 export default App
