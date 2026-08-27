@@ -4,10 +4,11 @@ import cors from 'cors'
 import morgan from 'morgan'
 import helmet from 'helmet'
 import { connectDB } from './config/db.js'
+dotenv.config()
 import userRoutes from './routes/user.routes.js'
+import courseRoutes from './routes/course.routes.js'
 import { clerkMiddleware } from '@clerk/express'
 
-dotenv.config()
 
 const app = express()
 
@@ -34,7 +35,8 @@ app.get('/', (req: Request, res: Response) => {
 })
 
 // API routes
-app.use("/api/users",userRoutes)
+app.use('/api/users', userRoutes)
+app.use('/api/courses', courseRoutes)
 
 const PORT = process.env.PORT || 5000
 

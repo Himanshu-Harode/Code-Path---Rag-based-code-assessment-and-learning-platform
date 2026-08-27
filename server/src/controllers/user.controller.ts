@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express'
-import { User } from '../models/users.model.js'
+import { User } from '../models/Users.js'
 import { getAuth } from '@clerk/express'
 
 // @desc Create or register a user

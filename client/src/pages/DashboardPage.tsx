@@ -10,6 +10,7 @@ export default function DashboardPage() {
         <h1 className="text-2xl font-bold">Dashboard</h1>
         <UserButton />
       </div>
+      
       <div className="bg-slate-800 rounded-xl p-6 border border-slate-700 max-w-2xl">
         <h2 className="text-lg font-semibold text-indigo-400 mb-4">
           Your Profile

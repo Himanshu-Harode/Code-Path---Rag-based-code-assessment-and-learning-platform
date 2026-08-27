@@ -1,7 +1,7 @@
 import { Router } from 'express'
 import {
   attachUser,
-  requireClerAuth,
+  requireClerkAuth,
   requireRole,
 } from '../middleware/auth.middleware.js'
 import {
@@ -14,12 +14,12 @@ import {
 const router = Router()
 
 // Sync: verifies clerk token via requireClerkAuth
-router.post('/sync', requireClerAuth, syncUser)
+router.post('/sync', requireClerkAuth, syncUser)
 
 // Current user routes: token + mongo user loaded
-router.get('/me', requireClerAuth, attachUser, getCurrentUser)
-router.put('/me/preferences', requireClerAuth, attachUser, updateMyPreferences)
+router.get('/me', requireClerkAuth, attachUser, getCurrentUser)
+router.put('/me/preferences', requireClerkAuth, attachUser, updateMyPreferences)
 
 // Admin only: token + mongo user loaded + role guard check
-router.get('/', requireClerAuth, attachUser, requireRole('admin'), getAllUsers)
+router.get('/', requireClerkAuth, attachUser, requireRole('admin'), getAllUsers)
 export default router

@@ -1,18 +1,9 @@
 import { getAuth } from '@clerk/express'
 import type { NextFunction, Request, Response } from 'express'
-import { User, type IUser } from '../models/users.model.js'
-
-// Extend Express Request interface to include mongoUser property
-declare global {
-  namespace Express {
-    interface Request {
-      mongoUser?: IUser
-    }
-  }
-}
+import { User } from '../models/Users.js'
 
 // Custom Auth Gaurd replacing depricated requireAuth()
-export const requireClerAuth = (
+export const requireClerkAuth = (
   req: Request,
   res: Response,
   next: NextFunction
