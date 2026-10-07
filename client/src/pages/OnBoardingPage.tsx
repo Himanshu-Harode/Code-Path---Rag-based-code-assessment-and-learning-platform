@@ -3,8 +3,9 @@ import { useUserStore } from '../store/user.store'
 import { useState } from 'react'
 import apiClient from '../lib/api/axios'
 import type { IUser } from '../types/user'
-import toast from 'react-hot-toast'
 import { UserButton } from '@clerk/react'
+import { toast } from 'sonner'
+import { Button } from '@/components/ui/button'
 
 export default function OnBoardingPage() {
   const navigate = useNavigate()
@@ -107,8 +108,13 @@ export default function OnBoardingPage() {
               <option value="advanced">Advanced</option>
             </select>
           </div>
-
-          <button>{saving ? 'Saving...' : 'Start Learning ->'}</button>
+          <Button
+            type="submit"
+            disabled={saving}
+            className="w-full bg-indigo-600 hover:bg-indigo-700"
+          >
+            {saving ? 'Saving…' : 'Start Learning →'}
+          </Button>{' '}
         </form>
       </div>
     </div>

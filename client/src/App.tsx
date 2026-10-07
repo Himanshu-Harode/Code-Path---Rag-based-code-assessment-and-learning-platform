@@ -9,6 +9,11 @@ import SignUpPage from './pages/SignUpPage'
 import OnBoardingPage from './pages/OnBoardingPage'
 import DashboardPage from './pages/DashboardPage'
 import AdminPage from './pages/AdminPage'
+import AppLayout from './components/layouts/AppLayout'
+import CoursesPage from './pages/CoursesPage'
+import UploadCoursePage from './pages/UploadCoursePage'
+import CourseChatPage from './pages/CourseChatPage'
+import PlaygroundPage from './pages/PlayGroundPage'
 
 const App = () => {
   const { getToken, isSignedIn, isLoaded } = useAuth()
@@ -67,32 +72,83 @@ const App = () => {
       />
 
       {/* Protected : signed in + onboarded --> dashboard */}
-      <Route
-        path="/dashboard"
-        element={
-          !isSignedIn ? (
-            <Navigate to="/sign-in" replace />
-          ) : !mongoUser?.onboarded ? (
-            <Navigate to="/onboarding" replace />
-          ) : (
-            <DashboardPage />
-          )
-        }
-      />
 
-      {/* Admin Only */}
-      <Route
-        path="/admin"
-        element={
-          !isSignedIn ? (
-            <Navigate to="/sign-in" replace />
-          ) : mongoUser?.role !== 'admin' ? (
-            <Navigate to="/dashboard" replace />
-          ) : (
-            <AdminPage />
-          )
-        }
-      />
+      <Route element={<AppLayout />}>
+        <Route
+          path="/dashboard"
+          element={
+            !isSignedIn ? (
+              <Navigate to="/sign-in" replace />
+            ) : !mongoUser?.onboarded ? (
+              <Navigate to="/onboarding" replace />
+            ) : (
+              <DashboardPage />
+            )
+          }
+        />
+
+        <Route
+          path="/courses"
+          element={
+            !isSignedIn ? (
+              <Navigate to="/sign-in" replace />
+            ) : !mongoUser?.onboarded ? (
+              <Navigate to="/onboarding" replace />
+            ) : (
+              <CoursesPage />
+            )
+          }
+        />
+        <Route
+          path="/courses/upload"
+          element={
+            !isSignedIn ? (
+              <Navigate to="/sign-in" replace />
+            ) : !mongoUser?.onboarded ? (
+              <Navigate to="/onboarding" replace />
+            ) : (
+              <UploadCoursePage />
+            )
+          }
+        />
+        <Route
+          path="/courses/:id/chat"
+          element={
+            !isSignedIn ? (
+              <Navigate to="/sign-in" replace />
+            ) : !mongoUser?.onboarded ? (
+              <Navigate to="/onboarding" replace />
+            ) : (
+              <CourseChatPage />
+            )
+          }
+        />
+        <Route
+          path="/courses/:courseId/playground/:topic"
+          element={
+            !isSignedIn ? (
+              <Navigate to="/sign-in" replace />
+            ) : !mongoUser?.onboarded ? (
+              <Navigate to="/onboarding" replace />
+            ) : (
+              <PlaygroundPage />
+            )
+          }
+        />
+        {/* Admin Only */}
+        <Route
+          path="/admin"
+          element={
+            !isSignedIn ? (
+              <Navigate to="/sign-in" replace />
+            ) : mongoUser?.role !== 'admin' ? (
+              <Navigate to="/dashboard" replace />
+            ) : (
+              <AdminPage />
+            )
+          }
+        />
+      </Route>
 
       {/* 404 */}
       <Route path="*" element={<Navigate to="/" replace />} />

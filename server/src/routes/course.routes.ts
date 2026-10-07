@@ -1,7 +1,11 @@
 import { Router } from 'express'
 import multer from 'multer'
 import { attachUser, requireClerkAuth } from '../middleware/auth.middleware.js'
-import { getMyCourse, uploadCourse } from '../controllers/course.controller.js'
+import {
+  getCourseById,
+  getMyCourse,
+  uploadCourse,
+} from '../controllers/course.controller.js'
 
 const router = Router()
 
@@ -14,7 +18,8 @@ const upload = multer({
 // Protect all course routes
 router.use(requireClerkAuth, attachUser)
 
-router.post('/upload', upload.single('file'), uploadCourse)
 router.get('/', getMyCourse)
+router.get('/:id', getCourseById)
+router.post('/upload', upload.single('file'), uploadCourse)
 
 export default router

@@ -1,17 +1,8 @@
 import { PDFParse } from 'pdf-parse'
 import { VectorChunk } from '../models/VectorChunk.js'
-import { GoogleGenAI } from '@google/genai'
+import { embedText } from './embedding.service.js'
 
-const getGenAIClient = () => {
-  const apiKey = process.env.GEMINI_API_KEY
-  if (!apiKey) {
-    throw new Error('GEMINI_API_KEY is not defined in enviroment variable')
-  }
-  return new GoogleGenAI({ apiKey: apiKey.trim() })
-}
-
-// Helper to avoid rate-limiting on free tier
-const sleep = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms))
+const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms))
 
 // 1. Extract text from the PDF buffer
 export const extractTextFromPDF = async (buffer: Buffer): Promise<string> => {
@@ -19,7 +10,7 @@ export const extractTextFromPDF = async (buffer: Buffer): Promise<string> => {
   try {
     const result = await parser.getText()
 
-    return result.text
+    return result.text || ''
   } finally {
     await parser.destroy()
   }
@@ -31,20 +22,49 @@ export const chunkText = (
   chunkSize = 1000,
   overlap = 200
 ): string[] => {
+  if (!text || !text.trim()) {
+    console.warn('⚠️ No text available for chunking')
+    return []
+  }
+
   if (chunkSize <= overlap) {
     throw new Error('chunkSize must be greater than overlap')
   }
-  const chunks: string[] = []
-  let start = 0
-  while (start < text.length) {
-    const chunk = text.slice(start, start + chunkSize).trim()
 
+  const cleanText = text
+    .replace(/\r\n/g, '\n')
+    .replace(/[ \t]+/g, ' ')
+    .replace(/\n{3,}/g, '\n\n')
+    .trim()
+
+  const chunks: string[] = []
+
+  let start = 0
+  while (start < cleanText.length) {
+    let end = Math.min(start + chunkSize, cleanText.length)
+
+    // Try to end at a paragraph/ sentence boundary
+    if (end < cleanText.length) {
+      const boundary = cleanText.lastIndexOf('\n', end)
+
+      if (boundary > start + chunkSize * 0.6) {
+        end = boundary
+      }
+    }
+
+    const chunk = cleanText.slice(start, end).trim()
     if (chunk.length > 0) {
       chunks.push(chunk)
     }
 
-    start += chunkSize - overlap
+    // Last chunk
+    if (end >= cleanText.length) {
+      break
+    }
+    // Move forward while keeping overlap
+    start = Math.max(end - overlap, start + 1)
   }
+
   return chunks
 }
 
@@ -54,18 +74,17 @@ export const processAndSaveChunks = async (
   courseId: string,
   userId: string
 ): Promise<void> => {
-  const genAI = getGenAIClient()
+  await embedText('warmup') // Warm up the embedding model to avoid cold start delays
+
+  const MAX = Number(process.env.MAX_CHUNKS_PER_COURSE || 80)
+  const limited = chunks.slice(0, MAX)
 
   //   Process sequentially to avoid API rate limit on free tier
-  for (let i = 0; i < chunks.length; i++) {
-    const text = chunks[i]
+  for (let i = 0; i < limited.length; i++) {
+    const text = limited[i]
     if (!text || text.trim().length < 10) continue
 
-    const result = await genAI.models.embedContent({
-      model: 'gemini-embedding-001',
-      contents: text,
-    })
-    const embedding = result.embeddings?.[0]?.values
+    const embedding = await embedText(text)
     if (!embedding) {
       throw new Error(`Failed to generate embedding for chunk ${i}`)
     }
@@ -77,7 +96,7 @@ export const processAndSaveChunks = async (
       embedding,
       chunkIndex: i,
     })
-    // Small delay (150ms) to respect rate limits
-    await sleep(150)
+    // local CPU — small delay avoids blocking event loop hard
+    if (i % 5 === 0) await sleep(50)
   }
 }
