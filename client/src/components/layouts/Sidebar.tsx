@@ -16,9 +16,9 @@ export default function Sidebar() {
   const navItems = [
     { name: 'Dashboard', path: '/dashboard', icon: LayoutDashboard },
     { name: 'My Courses', path: '/courses', icon: BookOpen },
-    { name: 'Playground', path: '/playground', icon: Laptop },
-    { name: 'Analytics', path: '/analytics', icon: PieChart },
-    { name: 'Settings', path: '/settings', icon: Settings },
+    // { name: 'Playground', path: '/playground', icon: Laptop },
+    // { name: 'Analytics', path: '/analytics', icon: PieChart },
+    // { name: 'Settings', path: '/settings', icon: Settings },
   ]
 
   return (
